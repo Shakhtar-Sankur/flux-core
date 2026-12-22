@@ -88,12 +88,11 @@ static int parse_as_integer (const char *s, uint64_t *up)
         errno = EINVAL;
         return -1;
     }
-    uint64_t result = u * scale;
-    if (result < u) {
+    if (scale > 0 && u > UINT64_MAX / scale) {
         errno = EOVERFLOW;
         return -1;
     }
-    *up = result;
+    *up = u * scale;
     return 0;
 }
 
@@ -113,7 +112,9 @@ static int parse_as_double (const char *s, uint64_t *up)
         return -1;
     }
     double result = floor (d * scale);
-    if (result > (double)UINT64_MAX) {
+    /* (double)UINT64_MAX rounds up to 2^64, which does not fit in uint64_t
+     */
+    if (result >= (double)UINT64_MAX) {
         errno = EOVERFLOW;
         return -1;
     }

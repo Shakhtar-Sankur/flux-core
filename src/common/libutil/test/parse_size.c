@@ -40,6 +40,13 @@ const struct entry testvec[] = {
     { "nan", 0, EINVAL },
     { "inf", 0, EINVAL },
     { "1b", 0, EINVAL },
+    { "16E", 0, EOVERFLOW },
+    { "17E", 0, EOVERFLOW },
+    { "16.0E", 0, EOVERFLOW },
+    { "16384P", 0, EOVERFLOW },
+    { "16385P", 0, EOVERFLOW },
+    { "18014398509481985K", 0, EOVERFLOW },
+    { "18446744073709551616", 0, EOVERFLOW },
     // good
     { "0", 0, 0 },
     { "0K", 0, 0 },
@@ -57,6 +64,9 @@ const struct entry testvec[] = {
     { "  42", 42, 0 },
     { "1P", 1125899906842624, 0 },
     { "0.5E", 576460752303423488, 0 },
+    { "15E", 17293822569102704640ULL, 0 },
+    { "15.5E", 17870283321406128128ULL, 0 },
+    { "16383P", 18445618173802708992ULL, 0 },
 };
 
 static void test_parse (void)
